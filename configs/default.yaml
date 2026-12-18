@@ -1,0 +1,62 @@
+# Default configuration of a TRAINING job: fit the models on the challenge data and score the Enamine test library.
+# Every path is relative to the repository root unless absolute. (To score your own library set `job: inference`: see configs/score.yaml.)
+job: training            # training | inference: what scripts/run.sh does with this file
+mode: exact              # exact    = read the frozen curated training tables in data/reference/
+                         # rederive = rebuild the DEL training tables from the raw DEL selection file
+paths:
+  raw: data/raw          # organiser files, see data/raw/README.md
+  reference: data/reference
+  work: work             # every intermediate and output file is written here
+n_jobs: 16               # CPU workers for fingerprints and tree models
+seed: 0
+reproducibility:
+  profile: strict         # new baseline; historical embeddings require profile: legacy
+  device: auto           # explicit cpu/cuda also supported; unsupported deterministic GPU ops fail
+  seeds:
+    global: 0
+    tree: 0
+    monroe_conformer: 42
+    atomjepa_conformer: 42
+    kumo_context: 0
+    kumo_orientation: 0
+    kumo_run_start: 1     # two runs use generator seeds 1 and 2, as in the submitted recipe
+  atomjepa_n_conformers: 1
+  atomjepa_checkpoint: null  # local checkpoint folder; ATOMJEPA_CHECKPOINT is also accepted
+
+library:
+  n_test: 184632         # sanity check on the test library size
+al:
+  positive_weight_delml: 5     # AL positives are repeated this many times in the DEL-ML fits (negatives once)
+  positive_weight_ndal: 10     # ... and in the non-DEL (NDAL) fits
+
+# DEL-ML ensemble (classical groups + Kumo Tabular in-context models)
+delml:
+  kumo_features: [monroe, minimol, sand, chemeleon, rdkit_physchem, avalon, fcfp4, atomjepa]
+  kumo_max_context: 6000       # context rows before the AL rows are appended
+  kumo_query_chunk: null      # strict: 512 query rows; legacy: 20000; positive integer overrides
+  kumo_n_runs: 2
+  non_del_weight: 5            # the 74 non-DEL positives are repeated this many times
+  classical_weight: 0.5        # DEL-ML = 0.5 * classical + 0.5 * Kumo (rank percentiles)
+
+# NDAL: omit the 67 reference compounds without a CheMeleon embedding in the submitted run from the CheMeleon fits (true reproduces the submitted
+# NDAL models; false uses every reference, which is what a fresh run could embed)
+ndal:
+  original_chemeleon_gap: true
+
+# Stage 1 (no DEL data): shortlist of ~10k compounds
+stage1:
+  ndal_top: 8200
+  ext_top: 1000
+  ext_sand_references: original  # SAND half of the reference similarity: original = the 7 references with a SAND embedding in the submitted run, all = all 74
+  docking_top: 1000
+  docking_table: null           # null uses the frozen challenge table in data/reference/docking_cnn_vs.csv
+  al_similarity_top: 1000
+
+# Stage 2 / final selection
+selection:
+  n_total: 50
+  n_delml_slots: 35            # filled in DEL-ML rank order, one per Butina cluster
+  delml_cluster_pool: 1000     # top-ranked shortlist compounds that are clustered
+  butina_threshold: 0.4        # ECFP4 Tanimoto
+  similarity_slot_max_tanimoto: 0.4   # a similarity slot must stay below this to every earlier pick
+  similarity_slot_candidates: 3000

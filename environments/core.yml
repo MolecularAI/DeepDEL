@@ -1,0 +1,15 @@
+name: pgk2-core
+channels: [conda-forge]
+dependencies:
+  - python=3.11
+  - numpy>=1.26
+  - pandas>=2.1
+  - scipy>=1.11
+  - scikit-learn>=1.4
+  - rdkit>=2024.03       # tested with 2026.03.5; descriptor counts can change between RDKit versions
+  - lightgbm>=4.3
+  - xgboost>=2.0
+  - pyyaml
+  - python-duckdb        # reading the DEL selection parquet (rederive mode)
+  - pytest
+  - pip

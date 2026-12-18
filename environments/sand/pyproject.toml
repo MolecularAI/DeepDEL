@@ -1,0 +1,39 @@
+# uv project for the 'sand' environment (see ../README.md). Create it with:  uv sync --project environments/sand
+[project]
+name = "pgk2delml-env-sand"
+version = "0"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "torch==2.13.0+cu126",
+  "rdkit==2026.3.4",
+  "jsonargparse[signatures]>=4.18.0",
+  "lightning",
+  "torch_geometric==2.8.0.post1",
+  "pandas",
+  "polars",
+  "numpy",
+  "scipy",
+  "tqdm",
+  "torchmetrics",
+  "universal_pathlib",
+  "pyarrow",
+  "faiss-cpu",
+  "zarr", "h5py", "hdf5plugin", "matplotlib", "py3Dmol", "tables", "pylance",   # imported by sand.index
+]
+
+[tool.uv]
+package = false
+# Resolve the supported CUDA runtime from the explicit PyTorch index.
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+constraint-dependencies = [
+  "cuda-bindings==12.9.7",
+  "cuda-pathfinder==1.8.6",
+]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu126" }
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true

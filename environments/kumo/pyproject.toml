@@ -1,0 +1,39 @@
+# uv project for the 'kumo' environment (see ../README.md). Create it with:  uv sync --project environments/kumo
+[project]
+name = "pgk2delml-env-kumo"
+version = "0"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "numpy",
+  "pandas",
+  "scikit-learn>=1.4",
+  "pyyaml",
+  "torch==2.14.0+cu126",
+  "structured-data-models @ git+https://github.com/NVIDIA/structured-data-models@5d663369ff8ead4a78c910dbb8483d558e46627b",
+]
+
+[tool.uv]
+package = false
+# Resolve the supported CUDA runtime from the explicit PyTorch index.
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+constraint-dependencies = [
+  "cuda-bindings==12.9.7",
+  "cuda-pathfinder==1.8.6",
+  "nvidia-nvjitlink-cu12==12.9.86",
+  "triton==3.8.0",
+]
+# Isolated SDM metadata/wheel builds use a separate, pinned toolchain.
+build-constraint-dependencies = [
+  "setuptools==84.2.1",
+  "setuptools-scm==10.3.4",
+  "vcs-versioning==2.6.0",
+  "packaging==26.4",
+]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu126" }
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true

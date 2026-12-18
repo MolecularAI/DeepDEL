@@ -1,0 +1,37 @@
+{
+  "atomjepa": {
+    "directory": "external/weights/atomjepa/molecules",
+    "files": {
+      "config.json": "554fdf12fd72d88ce32e11d463324c1e0a923cdc0ffcd439863041933424782e",
+      "model.safetensors": "0406152686fbae9f737f2c70c9acaf2da0eba6ad57e530142adfee47df75882f"
+    }
+  },
+  "chemeleon": {
+    "directory": "external/weights",
+    "files": {
+      "chemeleon_mp.pt": "c376624d3407204e780a0ed13a9ac097cc9bb1c13ef89cdbc633c1715c183651"
+    }
+  },
+  "minimol": {
+    "directory": "minimol/ckpts/minimol_v1",
+    "distribution": "minimol",
+    "files": {
+      "base_shape.yaml": "6a5bb34227c6138be0d3c002e2a957de52174a3e2b83a6ed72e1229bf42912f3",
+      "config.yaml": "a12d5b5b699472a23af60eed5d3fc03e4123c8cb5862664c5eafb7f2000411e0",
+      "state_dict.pth": "a3061e1cdbbd5e544168fbf8c1e01836c8c19ac030891d495a2ae9f29cfe97a7"
+    }
+  },
+  "monroe": {
+    "directory": "external/monroe/checkpoint",
+    "files": {
+      "config.json": "35417d83c1dac08fb1178cc65fe440b8ab785bd61ad67c0f83c7371b10aa4fe5",
+      "weights.pt": "df996e8e98b12a3cda5fe5acbef3e1e9a4ea31946d3736461cd07e53a5bf205a"
+    }
+  },
+  "sand": {
+    "directory": "external/SAND/checkpoints",
+    "files": {
+      "sand_k256_m32.ckpt": "91c585be27a33594a7f04a305cdbb5f1a639d34db970c7e1b790c77a11e8dec1"
+    }
+  }
+}

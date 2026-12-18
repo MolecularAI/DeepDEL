@@ -1,0 +1,22 @@
+/.venv/
+/data/raw/*
+!/data/raw/README.md
+/env.sh
+/external/
+/logs/
+/work/
+/work_train/
+/work_rank/
+/configs/train.yaml
+/configs/rank.yaml
+/build/
+/dist/
+environments/*/.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+
+# scoring runs
+/data/input/
+/results/
+/work_score*/

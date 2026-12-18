@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pgk2delml"
+version = "0.1.0"
+description = "DEL-informed ensemble ranking with diversity-aware selection for PGK2 (DREAM x CACHE Target 2035 DEL-ML challenge)"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "numpy>=1.26", "pandas>=2.1", "scipy>=1.11", "scikit-learn>=1.4",
+  "rdkit>=2024.03", "lightgbm>=4.3", "xgboost>=2.0", "pyyaml>=6.0", "duckdb>=1.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[project.scripts]
+pgk2delml = "pgk2delml.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.uv]
+default-groups = ["dev"]
+# Versions of the reference run. RDKit descriptors and fingerprints can change between releases, so `uv.lock` is held to these.
+constraint-dependencies = [
+  "rdkit==2026.3.5", "scikit-learn==1.9.0", "lightgbm==4.6.0", "xgboost==3.2.0",
+  "numpy==2.4.6", "pandas==2.3.3", "scipy==1.17.1",
+]

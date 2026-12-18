@@ -1,0 +1,12 @@
+name: pgk2-kumo
+channels: [conda-forge, pytorch]
+dependencies:
+  - python=3.11
+  - numpy
+  - pandas
+  - scikit-learn
+  - pyyaml
+  - pytorch                     # CUDA build; tested with torch 2.14
+  - pip
+  - pip:
+      - git+https://github.com/NVIDIA/structured-data-models@5d663369ff8ead4a78c910dbb8483d558e46627b  # same reviewed SDM source as uv.lock

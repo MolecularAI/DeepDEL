@@ -1,0 +1,47 @@
+# Legacy numerical profile with a separate workspace for compatible archived features; see docs/REFERENCE.md
+job: training
+mode: exact
+paths:
+  raw: data/raw
+  reference: data/reference
+  work: work_legacy
+n_jobs: 16
+seed: 0
+reproducibility:
+  profile: legacy
+library:
+  n_test: 184632
+al:
+  positive_weight_delml: 5
+  positive_weight_ndal: 10
+delml:
+  kumo_features:
+  - monroe
+  - minimol
+  - sand
+  - chemeleon
+  - rdkit_physchem
+  - avalon
+  - fcfp4
+  - atomjepa
+  kumo_max_context: 6000
+  kumo_query_chunk: null      # strict: 512 query rows; legacy: 20000; positive integer overrides
+  kumo_n_runs: 2
+  non_del_weight: 5
+  classical_weight: 0.5
+ndal:
+  original_chemeleon_gap: true
+stage1:
+  ndal_top: 8200
+  ext_top: 1000
+  ext_sand_references: original
+  docking_top: 1000
+  docking_table: null
+  al_similarity_top: 1000
+selection:
+  n_total: 50
+  n_delml_slots: 35
+  delml_cluster_pool: 1000
+  butina_threshold: 0.4
+  similarity_slot_max_tanimoto: 0.4
+  similarity_slot_candidates: 3000

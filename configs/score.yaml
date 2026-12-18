@@ -1,0 +1,23 @@
+# Settings of an INFERENCE job: score your own SMILES library and select compounds (docs/SCORING.md).
+#
+#   scripts/run.sh configs/score.yaml     # SLURM; the `job` key below decides what runs
+#   scripts/run.sh my_run.yaml            # or a copy of it
+
+job: inference                      # training | inference (a training job is configs/default.yaml)
+#
+# If you put your SMILES file at data/input/library.csv you can leave everything else as it is. Paths are relative to the repository root.
+
+library: data/input/library.csv     # CSV with one compound per row
+smiles_column: SMILES               # column with the SMILES
+id_column: ID                       # column with your compound identifiers (row numbers are used when the column does not exist)
+
+docking_scores: null                # optional CSV of precomputed scores, or the same path as library
+docking_column: CNN_VS              # numeric column, higher scores rank first
+
+n_select: 100                       # number of compounds to select
+delml_fraction: 0.7                 # share chosen by the DEL-ML ranking (70 of 100); the rest by similarity to the active-learning hits. 0.7 = the 35/50 of the challenge
+
+output: results/scores.csv          # every library row with its scores; the selected compounds are also written to results/scores_selected.csv
+work: work_score                    # intermediate files of this run (fingerprints, embeddings, model predictions)
+training_workspace: work            # finished run of the pipeline (prepare, features, embeddings): its training data is used to fit the models
+config: null                       # pipeline settings (null = configs/default.yaml)

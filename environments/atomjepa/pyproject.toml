@@ -1,0 +1,29 @@
+# uv project for the 'atomjepa' environment (see ../README.md). Create it with:  uv sync --project environments/atomjepa
+[project]
+name = "pgk2delml-env-atomjepa"
+version = "0"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "atom-jepa==0.3.0",
+  "torch==2.11.0+cu126",
+  "numpy",
+  "pandas",
+  "rdkit==2026.9.1",   # ETKDG conformers depend on the RDKit release
+]
+
+[tool.uv]
+package = false
+# Resolve the supported CUDA runtime from the explicit PyTorch index.
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+constraint-dependencies = [
+  "cuda-bindings==12.9.7",
+  "cuda-pathfinder==1.8.6",
+]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu126" }
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
